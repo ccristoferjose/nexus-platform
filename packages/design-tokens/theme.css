@@ -1,0 +1,76 @@
+/*
+ * NEXUS "Strategic Confidence" design tokens.
+ *
+ * Single source of truth for brand values. `@theme static` makes Tailwind CSS
+ * emit every token as a `:root` custom property (for example
+ * `--color-primary`) and generate the matching utilities (`bg-primary`,
+ * `text-secondary`, `font-heading`, `text-display`...).
+ *
+ * Import after `tailwindcss` in an application stylesheet:
+ *   @import "tailwindcss";
+ *   @import "@nexus/design-tokens/theme.css";
+ *
+ * Font families read `--font-manrope` / `--font-inter`, which each
+ * application sets with its font loader (next/font in the website).
+ */
+@theme static {
+  /* Brand palette (approved, do not extend with unrelated brand colors) */
+  --color-primary: #11263d; /* Deep Navy */
+  --color-secondary: #087f75; /* Emerald Teal: actions, links */
+  --color-accent: #c8e6de; /* Soft Mint: decorative only */
+  --color-background: #f4f8f7; /* Off-white */
+  --color-text: #233648; /* Dark Slate */
+  --color-surface: #ffffff;
+
+  /* Derived neutrals and interaction states */
+  --color-secondary-strong: #066a62; /* hover / pressed teal */
+  --color-primary-soft: #1c3854; /* borders and rules on navy */
+  --color-muted: #4b5f70; /* secondary text, 6.2:1 on off-white */
+  --color-border: #d3dfdc;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #c9d6e2; /* 10.4:1 on navy */
+
+  /* Semantic states */
+  --color-danger: #b3261e;
+  --color-danger-surface: #fcefed;
+
+  /* Typography */
+  --font-heading: var(--font-manrope, "Manrope"), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 1.55rem + 3vw, 3.75rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+
+  --text-title: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 700;
+
+  --text-heading: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-heading--line-height: 1.18;
+  --text-heading--letter-spacing: -0.015em;
+  --text-heading--font-weight: 700;
+
+  --text-subheading: 1.25rem;
+  --text-subheading--line-height: 1.35;
+  --text-subheading--letter-spacing: -0.005em;
+  --text-subheading--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Shape: restrained corners */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Layout */
+  --container-page: 76rem;
+  --container-prose: 42rem;
+}
