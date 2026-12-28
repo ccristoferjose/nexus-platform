@@ -1,5 +1,7 @@
 # Measurement plan: NEXUS website customer acquisition
 
+> Update (27 December 2026): WhatsApp (+502 5351 2138) is now the primary contact action, so `whatsapp_click` is the main conversion signal alongside `generate_lead`; mark both as key events. A `floating` placement was added. The site can also send events straight to GA4 with `NEXT_PUBLIC_GA_MEASUREMENT_ID`, with no GTM container; the GTM instructions below apply only if `NEXT_PUBLIC_GTM_ID` is used. Verified locally with a test id: nothing is requested before consent; after acceptance the site queues consent, configuration, `service_view` and one `whatsapp_click` per click with its placement. Receipt in GA4 (level 3) is still pending the real property. A `whatsapp_click` is intent to contact: it cannot show that a message was sent.
+
 Produced with the `product-analytics` skill as a reference. Core principle: measure what informs a business decision, not everything that can be measured.
 
 ## Questions and decisions

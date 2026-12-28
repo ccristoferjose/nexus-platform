@@ -33,16 +33,33 @@ interface SectionHeadingProps {
   title: string;
   lead?: ReactNode;
   className?: string;
+  /** Animate in on scroll (see components/motion/ScrollReveal). */
+  reveal?: boolean;
+  /** `title` for the larger editorial size. */
+  size?: "heading" | "title";
 }
 
-export function SectionHeading({ id, eyebrow, title, lead, className }: SectionHeadingProps) {
+export function SectionHeading({ id, eyebrow, title, lead, className, reveal = false, size = "heading" }: SectionHeadingProps) {
   return (
     <div className={cn("flex max-w-3xl flex-col gap-4", className)}>
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h2 id={id} className="text-heading">
-        {title}
-      </h2>
-      {lead ? <p className="text-lead text-muted [.on-dark_&]:text-on-dark-muted">{lead}</p> : null}
+      {eyebrow ? (
+        <p data-reveal={reveal ? "fade" : undefined} className="eyebrow">
+          {eyebrow}
+        </p>
+      ) : null}
+      <div data-reveal={reveal ? "mask" : undefined}>
+        <h2 id={id} className={size === "title" ? "text-title" : "text-heading"}>
+          {title}
+        </h2>
+      </div>
+      {lead ? (
+        <p
+          data-reveal={reveal ? "fade" : undefined}
+          className="text-lead text-muted [.on-dark_&]:text-on-dark-muted"
+        >
+          {lead}
+        </p>
+      ) : null}
     </div>
   );
 }

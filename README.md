@@ -48,8 +48,9 @@ Defined and documented in [`apps/website/.env.example`](apps/website/.env.exampl
 | Variable | Scope | Required | Purpose |
 |---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | public | production | Canonical origin for metadata, sitemap and structured data |
-| `NEXT_PUBLIC_GTM_ID` | public | optional | Google Tag Manager container. Empty disables analytics entirely |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | optional | WhatsApp number, digits only. Empty hides WhatsApp links |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | public | optional | Google Analytics 4 measurement id (`G-…`). The site loads GA4 and sends events itself |
+| `NEXT_PUBLIC_GTM_ID` | public | optional | Alternative: Google Tag Manager container. Used instead of the measurement id when both are set. Both empty disables analytics entirely |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | optional | Overrides the firm's WhatsApp number (digits only). Empty uses the number in `src/config/business.ts` |
 | `CONTACT_RECIPIENT_EMAIL` | server | for the form | Inbox that receives inquiries |
 | `CONTACT_SENDER_EMAIL` | server | for the form | Verified sender of the email provider |
 | `EMAIL_PROVIDER_API_KEY` | server | for the form | Resend API key |
@@ -70,6 +71,9 @@ Content is typed data under `apps/website/src`:
 
 - [Architecture overview](docs/architecture/overview.md)
 - [Product design brief](docs/architecture/design-brief.md)
+- [Visual direction](docs/architecture/visual-direction.md)
+- [Brand identity](docs/architecture/brand-identity.md)
+- [Scrollytelling and motion](docs/architecture/motion.md)
 - [Security and privacy](docs/architecture/security.md)
 - [Pending business information](docs/architecture/pending-business-information.md)
 - [Analytics measurement plan](docs/analytics/measurement-plan.md)

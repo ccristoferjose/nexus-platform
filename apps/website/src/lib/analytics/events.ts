@@ -25,6 +25,7 @@ export const PLACEMENTS = [
   "finder_result",
   "contact_page",
   "footer",
+  "floating",
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 

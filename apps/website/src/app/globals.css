@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@nexus/design-tokens/theme.css";
+@import "../styles/motion.css";
 
 /* Shared UI primitives live outside this app; scan them for class names. */
 @source "../../../../packages/ui/src";

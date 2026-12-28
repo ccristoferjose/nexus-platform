@@ -7,7 +7,11 @@ export interface NavItem {
   children?: NavItem[];
 }
 
-/** The single primary action of the site. Use this label everywhere. */
+/**
+ * The consultation form. WhatsApp (see components/layout/WhatsAppLink) is the
+ * primary contact action; this is the alternative for visitors who prefer
+ * to write a request. Use this label everywhere.
+ */
 export const primaryAction = {
   label: "Solicitar asesoría",
   href: "/contacto",

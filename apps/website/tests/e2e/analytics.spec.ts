@@ -92,6 +92,30 @@ test("the footer WhatsApp link reports its own placement", async ({ page }) => {
   ]);
 });
 
+test("the floating WhatsApp button is on every page and reports its own placement", async ({ page }) => {
+  await setConsent(page, "granted");
+  for (const path of ["/", "/servicios", "/nosotros", "/contacto"]) {
+    await page.goto(path);
+    await expect(page.locator('a[data-placement="floating"]'), path).toBeVisible();
+  }
+  const link = page.locator('a[data-placement="floating"]');
+  await expect(link).toHaveAccessibleName(/Escribir por WhatsApp/);
+  await link.evaluate((el) => el.addEventListener("click", (event) => event.preventDefault()));
+  await link.click();
+  expect(await commercialEvents(page)).toEqual([
+    { event: "whatsapp_click", page_path: "/contacto", placement: "floating" },
+  ]);
+});
+
+test("WhatsApp is the main action in the header, the hero and the closing panel", async ({ page }) => {
+  await page.goto("/");
+  for (const placement of ["hero", "cta_band"]) {
+    await expect(page.locator(`a[data-placement="${placement}"]`), placement).toBeVisible();
+  }
+  const header = page.locator('a[data-placement="header"], a[data-placement="mobile_menu"]');
+  await expect(header).toHaveCount(2);
+});
+
 test("the privacy page lets visitors change their choice", async ({ page }) => {
   await setConsent(page, "granted");
   await page.goto("/privacidad");
