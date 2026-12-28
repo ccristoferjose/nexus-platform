@@ -1,0 +1,39 @@
+{
+  "directory": "/images/generated",
+  "images": {
+    "/images/services/services_1.png": {
+      "name": "services_1",
+      "widths": [
+        384,
+        640,
+        768
+      ]
+    },
+    "/images/services/services_2.png": {
+      "name": "services_2",
+      "widths": [
+        384,
+        640,
+        768
+      ]
+    },
+    "/images/services/services_3.png": {
+      "name": "services_3",
+      "widths": [
+        384,
+        640,
+        768
+      ]
+    },
+    "/media/hero-poster.jpg": {
+      "name": "hero-poster",
+      "widths": [
+        384,
+        640,
+        768,
+        960,
+        1280
+      ]
+    }
+  }
+}

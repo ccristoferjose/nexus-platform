@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { business, locationLabel } from "@/config/business";
+import { siteConfig } from "@/config/site";
 import { LeadForm } from "@/features/lead-generation/LeadForm";
 import { isLeadDeliveryConfigured } from "@/features/lead-generation/server/email-submitter";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -20,7 +21,8 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   const { contact, openingHours, location } = business;
-  const formAvailable = isLeadDeliveryConfigured();
+  // The form needs the server API, which a static export does not have.
+  const formAvailable = !siteConfig.staticExport && isLeadDeliveryConfigured();
   const whatsappUrl = buildWhatsAppUrl();
   const whatsappNumber = formatWhatsAppNumber();
   const hasDirectChannel = Boolean(contact.phone || contact.email || whatsappUrl);

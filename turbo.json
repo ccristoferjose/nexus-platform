@@ -5,13 +5,16 @@
       "dependsOn": ["^build"],
       "env": [
         "NEXT_PUBLIC_SITE_URL",
+        "NEXT_PUBLIC_BASE_PATH",
+        "NEXT_PUBLIC_STATIC_EXPORT",
+        "NEXT_PUBLIC_GA_MEASUREMENT_ID",
         "NEXT_PUBLIC_GTM_ID",
         "NEXT_PUBLIC_WHATSAPP_NUMBER",
         "CONTACT_RECIPIENT_EMAIL",
         "CONTACT_SENDER_EMAIL",
         "EMAIL_PROVIDER_API_KEY"
       ],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [".next/**", "!.next/cache/**", "out/**"]
     },
     "lint": {},
     "typecheck": {},

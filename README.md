@@ -50,6 +50,8 @@ Defined and documented in [`apps/website/.env.example`](apps/website/.env.exampl
 | `NEXT_PUBLIC_SITE_URL` | public | production | Canonical origin for metadata, sitemap and structured data |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | public | optional | Google Analytics 4 measurement id (`G-…`). The site loads GA4 and sends events itself |
 | `NEXT_PUBLIC_GTM_ID` | public | optional | Alternative: Google Tag Manager container. Used instead of the measurement id when both are set. Both empty disables analytics entirely |
+| `NEXT_PUBLIC_STATIC_EXPORT` | public | optional | `true` builds plain files into `apps/website/out/` for static hosts (GitHub Pages). No lead API and no security headers in that mode |
+| `NEXT_PUBLIC_BASE_PATH` | public | optional | Empty at a domain root; `/<repo-name>` for a GitHub Pages project site |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | optional | Overrides the firm's WhatsApp number (digits only). Empty uses the number in `src/config/business.ts` |
 | `CONTACT_RECIPIENT_EMAIL` | server | for the form | Inbox that receives inquiries |
 | `CONTACT_SENDER_EMAIL` | server | for the form | Verified sender of the email provider |

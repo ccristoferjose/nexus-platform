@@ -4,6 +4,8 @@ import { absoluteUrl } from "@/config/site";
 import { getPublishedArticles } from "@/content/blog";
 import { categoryPath, serviceCategories, servicePath, services } from "@/content/services";
 
+export const dynamic = "force-static";
+
 /** Indexable pages only: drafts and the empty blog are left out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getPublishedArticles();

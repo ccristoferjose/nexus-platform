@@ -47,3 +47,29 @@ Preview environments should leave `NEXT_PUBLIC_GTM_ID` empty so they never send 
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs lint, type checking, unit tests and the Playwright suite on pull requests and on pushes to `main`. Deployment itself is handled by Amplify's Git integration.
+
+## GitHub Pages (static export)
+
+`.github/workflows/deploy.yml` builds the site as static files and publishes it on every push to `main`, or manually from the Actions tab (Run workflow).
+
+One-time setup in the repository: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+| Setting | Where | Value |
+|---|---|---|
+| `NEXT_PUBLIC_STATIC_EXPORT` | workflow | `true` |
+| `NEXT_PUBLIC_SITE_URL` | workflow | `https://ccristoferjose.github.io` |
+| `NEXT_PUBLIC_BASE_PATH` | workflow | `/nexus-platform` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_WHATSAPP_NUMBER` | repository variables (Settings → Secrets and variables → Actions → Variables) | Optional. Unset: analytics off, the firm's WhatsApp number from `business.ts` |
+
+For a custom domain, set the site URL to that domain and the base path to an empty string in the workflow, and add the domain under Settings → Pages.
+
+What differs from the server deployment:
+
+- **No consultation form.** The form needs `POST /api/leads`, which a static host cannot run. The contact page shows the WhatsApp panel and the "form not available" notice. The API lives in `route.server.ts`, which the export leaves out.
+- **No security headers.** GitHub Pages cannot send the CSP, HSTS or frame headers defined in `next.config.ts`.
+- **Trailing slashes.** Routes are emitted as `<route>/index.html`; canonical URLs and the sitemap follow.
+- **robots.txt** is published under the base path, where crawlers do not read it on a project site.
+- **Images** are pre-generated WebP files chosen by `src/lib/image-loader.ts` (both targets). After adding or replacing a photo run `npm run images --workspace @nexus/website` and commit `public/images/generated/` and `src/lib/image-manifest.json`.
+- The build warns (without failing) when the published files contain placeholder values; at present the privacy page ("Contenido en revisión") and the blog ("Próximamente") trigger it.
+
+Verified locally (27 December 2026): export build with the project base path, served from a static server, 17 pages crawled in Chromium with no failed requests, broken images or console errors. The workflow itself has not run on GitHub yet.

@@ -1,0 +1,68 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One Pages deploy at a time. A push during a deploy waits instead of cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Static files for GitHub Pages (see apps/website/next.config.ts).
+      NEXT_PUBLIC_STATIC_EXPORT: "true"
+      # Project site: https://ccristoferjose.github.io/nexus-platform/
+      # With a custom domain, set the URL to that domain and the base path to "".
+      NEXT_PUBLIC_SITE_URL: https://ccristoferjose.github.io
+      NEXT_PUBLIC_BASE_PATH: /nexus-platform
+      # Public settings: repository variables, not secrets, because NEXT_PUBLIC_*
+      # values are part of the client-side JavaScript. Unset variables are empty
+      # and the site falls back to its defaults (see docs/deployment.md).
+      NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
+      NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Warn about placeholder values in the published files
+        run: |
+          patterns='50200000000|GTM-TEST|G-TEST|GTM-XXXX|G-XXXX|502XXXXXXXX|example\.(com|test|org)|localhost:[0-9]+|lorem ipsum|Contenido en revisión|Próximamente'
+          found=$(grep -rIlE --include='*.html' --include='*.js' --include='*.xml' "$patterns" apps/website/out || true)
+          if [ -n "$found" ]; then
+            for file in $found; do
+              matches=$(grep -oE "$patterns" "$file" | sort -u | paste -sd ',' -)
+              echo "::warning file=$file::Placeholder value in published output: $matches"
+            done
+          else
+            echo "No placeholder values found."
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/website/out
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

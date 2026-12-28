@@ -17,7 +17,10 @@ type Props = PageProps<"/blog/[slug]">;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return blogArticles.map((article) => ({ slug: article.slug }));
+  const params = blogArticles.map((article) => ({ slug: article.slug }));
+  // A static export needs at least one entry per dynamic route. While there
+  // are no articles, this slug matches nothing and renders the 404 page.
+  return params.length > 0 ? params : [{ slug: "sin-articulos" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

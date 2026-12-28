@@ -1,3 +1,4 @@
+import { assetPath } from "@/config/site";
 import type { ServiceCategorySlug } from "./types";
 
 export interface Photo {
@@ -22,5 +23,5 @@ export const categoryPhotos: Record<ServiceCategorySlug, Photo> = {
 /** Homepage hero: a short silent loop and the still shown before (or instead of) it. */
 export const heroMedia = {
   poster: "/media/hero-poster.jpg",
-  video: "/media/hero.mp4",
+  video: assetPath("/media/hero.mp4"),
 };

@@ -20,7 +20,7 @@ src/
   app/                    Routes (App Router)
     (marketing)/          Public pages
     api/leads/route.ts    The only server endpoint
-    sitemap.ts, robots.ts, opengraph-image.tsx, not-found.tsx, error.tsx
+    sitemap.ts, robots.ts, not-found.tsx, error.tsx
   components/             layout/, sections/, services/ (site-specific, server components)
   config/                 site, business information, navigation
   content/                Typed content models and data

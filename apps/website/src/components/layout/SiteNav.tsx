@@ -22,7 +22,8 @@ const linkBase =
 const linkActive = "text-secondary underline decoration-2";
 
 export function SiteNav({ items, action }: SiteNavProps) {
-  const pathname = usePathname();
+  // With `trailingSlash` the pathname ends in "/"; links are compared without it.
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   return (
     <>
       <nav aria-label="Principal" className="hidden lg:block">
