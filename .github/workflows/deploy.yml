@@ -21,10 +21,10 @@ jobs:
     env:
       # Static files for GitHub Pages (see apps/website/next.config.ts).
       NEXT_PUBLIC_STATIC_EXPORT: "true"
-      # Project site: https://ccristoferjose.github.io/nexus-platform/
-      # With a custom domain, set the URL to that domain and the base path to "".
-      NEXT_PUBLIC_SITE_URL: https://ccristoferjose.github.io
-      NEXT_PUBLIC_BASE_PATH: /nexus-platform
+      # Custom domain (Settings -> Pages), served from the domain root.
+      # Without a custom domain: https://<owner>.github.io and "/<repo-name>".
+      NEXT_PUBLIC_SITE_URL: https://www.nexuscfgt.com
+      NEXT_PUBLIC_BASE_PATH: ""
       # Public settings: repository variables, not secrets, because NEXT_PUBLIC_*
       # values are part of the client-side JavaScript. Unset variables are empty
       # and the site falls back to its defaults (see docs/deployment.md).

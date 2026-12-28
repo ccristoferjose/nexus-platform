@@ -57,8 +57,8 @@ One-time setup in the repository: Settings → Pages → Build and deployment �
 | Setting | Where | Value |
 |---|---|---|
 | `NEXT_PUBLIC_STATIC_EXPORT` | workflow | `true` |
-| `NEXT_PUBLIC_SITE_URL` | workflow | `https://ccristoferjose.github.io` |
-| `NEXT_PUBLIC_BASE_PATH` | workflow | `/nexus-platform` |
+| `NEXT_PUBLIC_SITE_URL` | workflow | `https://www.nexuscfgt.com` (custom domain set in Settings → Pages) |
+| `NEXT_PUBLIC_BASE_PATH` | workflow | empty (`/nexus-platform` only without a custom domain) |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_WHATSAPP_NUMBER` | repository variables (Settings → Secrets and variables → Actions → Variables) | Optional. Unset: analytics off, the firm's WhatsApp number from `business.ts` |
 
 For a custom domain, set the site URL to that domain and the base path to an empty string in the workflow, and add the domain under Settings → Pages.
