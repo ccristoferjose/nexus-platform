@@ -1,0 +1,20 @@
+{
+  "name": "nexus-platform",
+  "private": true,
+  "description": "Digital platform for NEXUS Contabilidad & Finanzas: commercial website and shared foundations.",
+  "packageManager": "npm@11.6.2",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "npm run test:e2e --workspace @nexus/website"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17",
+    "typescript": "~6.0.3"
+  }
+}
