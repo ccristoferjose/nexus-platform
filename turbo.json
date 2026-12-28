@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "NEXT_PUBLIC_SITE_URL",
+        "NEXT_PUBLIC_GTM_ID",
+        "NEXT_PUBLIC_WHATSAPP_NUMBER",
+        "CONTACT_RECIPIENT_EMAIL",
+        "CONTACT_SENDER_EMAIL",
+        "EMAIL_PROVIDER_API_KEY"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "lint": {},
+    "typecheck": {},
+    "test": {},
+    "dev": { "cache": false, "persistent": true }
+  }
+}
