@@ -45,8 +45,11 @@ export const business = {
     phone: null as string | null,
     /** PENDING. */
     email: null as string | null,
-    /** Digits only, international format. Configured per environment. */
-    whatsappNumber: digitsOnly(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+    /**
+     * WhatsApp is the firm's main contact channel. Digits only, international
+     * format. `NEXT_PUBLIC_WHATSAPP_NUMBER` overrides it per environment.
+     */
+    whatsappNumber: digitsOnly(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "50253512138",
   },
 
   /** PENDING: verified operating hours. */
@@ -55,13 +58,53 @@ export const business = {
   /** PENDING: verified social profiles. */
   social: [] as SocialLink[],
 
+  /** Corporate identity, published on the Nosotros page. */
   about: {
-    /** PENDING: approved mission statement. */
-    mission: null as string | null,
-    /** PENDING: approved vision statement. */
-    vision: null as string | null,
-    /** PENDING: approved values. */
-    values: [] as Array<{ name: string; description: string }>,
+    purpose:
+      "Transformar la complejidad contable y financiera en claridad, confianza y oportunidades de crecimiento." as
+        | string
+        | null,
+    mission:
+      "Brindar soluciones contables, financieras y tributarias mediante un acompañamiento profesional, personalizado y confiable, facilitando el cumplimiento de las obligaciones de nuestros clientes y contribuyendo al crecimiento sostenible de sus negocios." as
+        | string
+        | null,
+    vision:
+      "Ser una firma de referencia en servicios contables y financieros en Guatemala, reconocida por su excelencia profesional, innovación tecnológica y capacidad para transformar la gestión financiera en una herramienta estratégica de crecimiento empresarial." as
+        | string
+        | null,
+    valueProposition:
+      "Ofrecer un acompañamiento contable y financiero que permita a personas y empresas concentrarse en su crecimiento, mientras NEXUS les ayuda a gestionar sus obligaciones y tomar decisiones informadas." as
+        | string
+        | null,
+    values: [
+      {
+        name: "Integridad",
+        description: "Actuar con ética, honestidad y transparencia en cada relación profesional.",
+      },
+      {
+        name: "Compromiso",
+        description:
+          "Acompañar a cada cliente con responsabilidad y dedicación, comprendiendo sus necesidades.",
+      },
+      {
+        name: "Excelencia",
+        description: "Buscar la calidad, precisión y mejora continua en cada servicio prestado.",
+      },
+      {
+        name: "Confidencialidad",
+        description: "Proteger la información contable, financiera y personal de cada cliente.",
+      },
+      {
+        name: "Innovación",
+        description:
+          "Incorporar conocimientos, metodologías y tecnologías que mejoren la experiencia del cliente.",
+      },
+      {
+        name: "Crecimiento compartido",
+        description:
+          "Impulsar el desarrollo sostenible de los clientes mediante decisiones financieras informadas.",
+      },
+    ] as Array<{ name: string; description: string }>,
     /** PENDING: verified professional qualifications. */
     qualifications: [] as string[],
   },
@@ -71,7 +114,7 @@ export const business = {
    * `noindex` and shows a draft notice.
    */
   approvals: {
-    aboutPage: false,
+    aboutPage: true,
     privacyPolicy: false,
   },
 };

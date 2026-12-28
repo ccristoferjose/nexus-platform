@@ -47,10 +47,10 @@ export default async function CategoryPage({ params }: PageProps<"/servicios/[ca
         title={category.name}
         lead={category.summary}
       >
-        <Link href={primaryAction.href} className={buttonClasses()}>
+        <WhatsAppLink placement="category_page" icon className={buttonClasses()} />
+        <Link href={primaryAction.href} className="link inline-flex min-h-11 items-center">
           {primaryAction.label}
         </Link>
-        <WhatsAppLink placement="category_page" className="link inline-flex min-h-11 items-center" />
       </PageHeader>
 
       <Section labelledBy="categoria-servicios">

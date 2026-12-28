@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buttonClasses } from "@nexus/ui";
+import { buttonClasses, cn } from "@nexus/ui";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
+import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { CategoryVisual } from "@/components/services/CategoryVisual";
 import { ServiceLinkList } from "@/components/services/ServiceLinkList";
-import { primaryAction, serviceFinderAction } from "@/config/navigation";
+import { serviceFinderAction } from "@/config/navigation";
 import { categoryPath, getServicesByCategory, serviceCategories } from "@/content/services";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -27,9 +29,7 @@ export default function ServicesPage() {
         title="Servicios"
         lead="Contabilidad, asesoría y gestiones para personas y empresas. Si ya sabe lo que busca, vaya directo al servicio; si no, le ayudamos a encontrarlo."
       >
-        <Link href={primaryAction.href} className={buttonClasses()}>
-          {primaryAction.label}
-        </Link>
+        <WhatsAppLink placement="services_page" icon className={buttonClasses()} />
         <Link href={serviceFinderAction.href} className="link inline-flex min-h-11 items-center">
           {serviceFinderAction.label}
         </Link>
@@ -41,7 +41,25 @@ export default function ServicesPage() {
           tone={index % 2 === 1 ? "surface" : "default"}
           labelledBy={`categoria-${category.slug}`}
         >
-          <div className="flex max-w-3xl flex-col gap-3">
+          <div className="grid gap-10 lg:grid-cols-3 lg:items-start lg:gap-16">
+            <Link
+              href={categoryPath(category.slug)}
+              aria-hidden="true"
+              tabIndex={-1}
+              className={cn(
+                "group relative block aspect-[16/10] overflow-clip rounded-xl lg:sticky lg:top-28 lg:aspect-[4/5]",
+                index % 2 === 1 && "lg:order-last",
+              )}
+            >
+              <CategoryVisual
+                slug={category.slug}
+                label={String(index + 1).padStart(2, "0")}
+                sizes="(min-width: 64rem) 24rem, 100vw"
+                zoomOnHover
+              />
+            </Link>
+            <div className="lg:col-span-2">
+            <div className="flex max-w-3xl flex-col gap-3">
             <h2 id={`categoria-${category.slug}`} className="text-heading">
               <Link href={categoryPath(category.slug)} className="hover:text-secondary">
                 {category.name}
@@ -53,8 +71,10 @@ export default function ServicesPage() {
               {category.whenToChoose}
             </p>
           </div>
-          <div className="mt-8">
+            <div className="mt-8">
             <ServiceLinkList services={getServicesByCategory(category.slug)} />
+          </div>
+            </div>
           </div>
         </Section>
       ))}

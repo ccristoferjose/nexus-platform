@@ -10,8 +10,9 @@ const INDEXABLE = [
   ...SERVICE_PATHS,
   "/encuentre-su-servicio",
   "/contacto",
+  "/nosotros",
 ];
-const NOINDEX = ["/nosotros", "/privacidad", "/blog"];
+const NOINDEX = ["/privacidad", "/blog"];
 
 test.beforeEach(async ({ page }) => setConsent(page, "denied"));
 

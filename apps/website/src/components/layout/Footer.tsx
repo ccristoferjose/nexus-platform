@@ -95,7 +95,7 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-primary-soft">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-2 pt-6 pb-24 text-sm text-on-dark-muted sm:flex-row sm:items-center sm:justify-between sm:py-6 sm:pr-24">
           <p>
             © {new Date().getFullYear()} {business.name}. Todos los derechos reservados.
           </p>

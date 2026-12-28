@@ -81,14 +81,15 @@ export default async function ServicePage({ params }: Props) {
         title={service.name}
         lead={service.summary}
       >
-        <Link href={consultationHref(service.id)} className={buttonClasses()}>
-          {primaryAction.label}
-        </Link>
         <WhatsAppLink
           placement="service_page"
           service={whatsappService}
-          className="link inline-flex min-h-11 items-center"
+          icon
+          className={buttonClasses()}
         />
+        <Link href={consultationHref(service.id)} className="link inline-flex min-h-11 items-center">
+          {primaryAction.label}
+        </Link>
       </PageHeader>
 
       <Section className="grid gap-14 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-20">
@@ -131,9 +132,12 @@ export default async function ServicePage({ params }: Props) {
               Lo que obtiene
             </h2>
             <BulletList items={service.benefits} />
-            <Link href={consultationHref(service.id)} className={buttonClasses({ className: "mt-2" })}>
-              {primaryAction.label}
-            </Link>
+            <WhatsAppLink
+              placement="service_page"
+              service={whatsappService}
+              icon
+              className={buttonClasses({ className: "mt-2" })}
+            />
           </div>
         </aside>
       </Section>

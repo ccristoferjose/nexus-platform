@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buttonClasses } from "@nexus/ui";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
@@ -6,7 +7,7 @@ import { business, locationLabel } from "@/config/business";
 import { LeadForm } from "@/features/lead-generation/LeadForm";
 import { isLeadDeliveryConfigured } from "@/features/lead-generation/server/email-submitter";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/whatsapp";
 
 const path = "/contacto";
 
@@ -20,7 +21,9 @@ export const metadata: Metadata = buildMetadata({
 export default function ContactPage() {
   const { contact, openingHours, location } = business;
   const formAvailable = isLeadDeliveryConfigured();
-  const hasDirectChannel = Boolean(contact.phone || contact.email || buildWhatsAppUrl());
+  const whatsappUrl = buildWhatsAppUrl();
+  const whatsappNumber = formatWhatsAppNumber();
+  const hasDirectChannel = Boolean(contact.phone || contact.email || whatsappUrl);
 
   return (
     <>
@@ -28,10 +31,32 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Contacto" }]}
         currentPath={path}
         title="Solicite una asesoría"
-        lead="Cuéntenos de forma general lo que necesita. La firma revisará su solicitud y se comunicará con usted."
+        lead="Escríbanos por WhatsApp o envíe el formulario. La firma revisará su solicitud y se comunicará con usted."
       />
 
-      <Section className="grid gap-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
+      {whatsappUrl ? (
+        <Section labelledBy="whatsapp-titulo">
+          <div className="on-dark flex flex-col items-start gap-6 rounded-xl bg-primary p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex max-w-2xl flex-col gap-2">
+              <p className="eyebrow">La vía más rápida</p>
+              <h2 id="whatsapp-titulo" className="text-heading">
+                Escríbanos por WhatsApp
+              </h2>
+              <p className="text-lead text-on-dark-muted">
+                Cuéntenos de forma general lo que necesita y le responderemos por ese medio.
+                {whatsappNumber ? ` Nuestro número es ${whatsappNumber}.` : null}
+              </p>
+            </div>
+            <WhatsAppLink
+              placement="contact_page"
+              icon
+              className={buttonClasses({ variant: "on-dark-solid", size: "lg", className: "shrink-0" })}
+            />
+          </div>
+        </Section>
+      ) : null}
+
+      <Section tone="surface" className="grid gap-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
         <div className="flex flex-col gap-6">
           <h2 id="formulario-titulo" className="text-heading">
             Formulario de consulta
@@ -53,11 +78,13 @@ export default function ContactPage() {
             Otros canales
           </h2>
           <dl className="flex flex-col gap-5">
-            {buildWhatsAppUrl() ? (
+            {whatsappUrl ? (
               <div className="flex flex-col gap-1">
                 <dt className="font-heading text-sm font-semibold text-primary">WhatsApp</dt>
                 <dd>
-                  <WhatsAppLink placement="contact_page" className="link" />
+                  <WhatsAppLink placement="contact_page" className="link">
+                    {whatsappNumber ?? "Escribir por WhatsApp"}
+                  </WhatsAppLink>
                 </dd>
               </div>
             ) : null}

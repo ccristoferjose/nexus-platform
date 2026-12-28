@@ -69,9 +69,10 @@ describe("track", () => {
     });
   }
 
-  async function load(gtmId: string) {
+  async function load(gtmId: string, gaId = "") {
     vi.resetModules();
     vi.stubEnv("NEXT_PUBLIC_GTM_ID", gtmId);
+    vi.stubEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID", gaId);
     const tracking = await import("@/lib/analytics/tracking");
     const consent = await import("@/lib/analytics/consent");
     return { ...tracking, ...consent };
@@ -120,6 +121,32 @@ describe("track", () => {
     discardPendingEvents();
     track("whatsapp_click", { placement: "footer" });
     flushPendingEvents();
+    expect(events()).toEqual([]);
+  });
+
+  it("with a GA4 measurement id, sends each event as a gtag command", async () => {
+    const { track, writeConsent } = await load("", "G-TEST000000");
+    writeConsent("granted");
+    track("whatsapp_click", { placement: "floating" });
+    const commands = ((window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer ?? []).map(
+      (entry) => Array.from(entry),
+    );
+    expect(commands).toEqual([
+      ["event", "whatsapp_click", { page_path: "/contacto", placement: "floating" }],
+    ]);
+  });
+
+  it("prefers GTM when both ids are set, so events are not counted twice", async () => {
+    const { track, writeConsent } = await load("GTM-TEST000", "G-TEST000000");
+    writeConsent("granted");
+    track("whatsapp_click", { placement: "header" });
+    expect(events()).toEqual(["whatsapp_click"]);
+  });
+
+  it("ignores a malformed GA4 id", async () => {
+    const { track, writeConsent } = await load("", "UA-12345");
+    writeConsent("granted");
+    track("whatsapp_click", { placement: "header" });
     expect(events()).toEqual([]);
   });
 

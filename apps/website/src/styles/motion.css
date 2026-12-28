@@ -1,0 +1,79 @@
+/*
+ * Motion layer. Everything here is an enhancement: with no JavaScript,
+ * with reduced motion, or if the motion code fails, none of these rules
+ * hide or move anything.
+ *
+ * Hidden starting states apply only under `html.motion-ready`, a class
+ * added by ScrollReveal after its observer is running.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- Pattern 1: scroll entrances (fire once, run to completion) -------- */
+
+  .motion-ready [data-reveal] {
+    transition:
+      opacity 600ms ease-out,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--reveal-index, 0) * 90ms);
+  }
+
+  .motion-ready [data-reveal="fade"]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  /* Headings rise from behind a mask: the wrapper clips, the child moves. */
+  .motion-ready [data-reveal="mask"] {
+    overflow: clip;
+    padding-block: 0.15em;
+    margin-block: -0.15em;
+    transition: none;
+  }
+
+  .motion-ready [data-reveal="mask"] > * {
+    transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--reveal-index, 0) * 90ms);
+  }
+
+  .motion-ready [data-reveal="mask"]:not([data-revealed]) > * {
+    transform: translateY(110%);
+  }
+
+  /* Content already on screen at start-up appears without animating. */
+  .motion-ready [data-revealed="instant"],
+  .motion-ready [data-revealed="instant"] > * {
+    transition: none;
+  }
+
+  /* --- Pattern 2: parallax (transform only, driven by the compositor) ---- */
+
+  @supports (animation-timeline: view()) {
+    @media (min-width: 64rem) {
+      [data-parallax] {
+        animation: parallax-drift linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+
+  /* --- Pattern 3: sticky stage visuals wipe in -------------------------- */
+
+  [data-stage-visual] {
+    transition: clip-path 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+@keyframes parallax-drift {
+  to {
+    transform: translate3d(0, 10%, 0);
+  }
+}
+
+@media print {
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

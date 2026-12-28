@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, buttonClasses } from "@nexus/ui";
+import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { consultationHref, primaryAction } from "@/config/navigation";
 import { servicePath } from "@/content/services";
 import { track } from "@/lib/analytics/tracking";
@@ -96,7 +97,24 @@ export function ServiceFinder() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href={consultationHref(result.primary?.id)} className={buttonClasses({ size: "lg" })}>
+          <WhatsAppLink
+            placement="finder_result"
+            icon
+            service={
+              result.primary
+                ? {
+                    name: result.primary.name,
+                    category: result.primary.category,
+                    analyticsId: result.primary.analyticsId,
+                  }
+                : undefined
+            }
+            className={buttonClasses({ size: "lg" })}
+          />
+          <Link
+            href={consultationHref(result.primary?.id)}
+            className={buttonClasses({ variant: "secondary", size: "lg" })}
+          >
             {primaryAction.label}
           </Link>
           {result.primary ? (

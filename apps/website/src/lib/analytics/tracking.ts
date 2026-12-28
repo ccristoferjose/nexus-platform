@@ -26,7 +26,21 @@ let pending: AnalyticsEventPayload[] = [];
 const recentKeys = new Map<string, number>();
 const sentLeadReferences = new Set<string>();
 
+/** gtag commands must be pushed as an `arguments` object. */
+export const gtag: (...args: unknown[]) => void = function () {
+  window.dataLayer = window.dataLayer ?? [];
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
+};
+
 function push(payload: AnalyticsEventPayload): void {
+  if (analyticsConfig.mode === "ga4") {
+    // Direct GA4: send the event with its parameters.
+    const { event, ...params } = payload;
+    gtag("event", event, params);
+    return;
+  }
+  // GTM: tags in the container read the event from the dataLayer.
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push(payload);
 }
