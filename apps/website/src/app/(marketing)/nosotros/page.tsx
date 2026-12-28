@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DraftNotice } from "@/components/layout/DraftNotice";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section, SectionHeading } from "@/components/layout/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -36,12 +35,6 @@ export default function AboutPage() {
       />
 
       <Section labelledBy="identidad" className="flex flex-col gap-10">
-        {approvals.aboutPage ? null : (
-          <DraftNotice>
-            La misión, la visión, los valores y las credenciales profesionales se publicarán
-            cuando la firma los confirme.
-          </DraftNotice>
-        )}
         <div className="flex max-w-prose flex-col gap-4">
           <h2 id="identidad" className="text-heading">
             Quiénes somos
@@ -51,11 +44,22 @@ export default function AboutPage() {
             {locationLabel}. Brindamos servicios contables, de asesoría financiera y tributaria,
             y de gestiones administrativas a personas, emprendedores y empresas.
           </p>
-          <p>
-            Buscamos ser un vínculo estratégico para nuestros clientes: que el cumplimiento de
-            sus obligaciones esté en orden y que la información financiera les sirva para crecer.
-          </p>
+          {about.valueProposition ? (
+            <p>
+              <strong className="font-semibold text-primary">Nuestra propuesta de valor: </strong>
+              {about.valueProposition.charAt(0).toLowerCase()}
+              {about.valueProposition.slice(1)}
+            </p>
+          ) : null}
         </div>
+        {about.purpose ? (
+          <figure className="max-w-3xl border-l-2 border-secondary pl-6">
+            <figcaption className="eyebrow">Nuestro propósito</figcaption>
+            <blockquote className="mt-3 font-heading text-heading font-semibold text-primary">
+              {about.purpose}
+            </blockquote>
+          </figure>
+        ) : null}
       </Section>
 
       <Section tone="surface" labelledBy="enfoque">

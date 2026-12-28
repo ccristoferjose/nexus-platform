@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { business } from "@/config/business";
 import { siteConfig } from "@/config/site";
 import { AnalyticsProvider } from "@/lib/analytics/AnalyticsProvider";
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <WhatsAppFloat />
+        <ScrollReveal />
         <AnalyticsProvider />
       </body>
     </html>

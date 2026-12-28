@@ -46,7 +46,7 @@ Omitted: resources (no genuine articles), statistics, testimonials, client logos
 
 ## Motion
 
-Only state feedback: colour transitions, the progress bar width and icon rotation. No entrance animation, nothing hidden before reveal. `prefers-reduced-motion` removes transitions.
+State feedback everywhere: colour transitions, the progress bar width and icon rotation. The homepage adds three scroll patterns (sticky service showcase, section entrances, a hero parallax), all progressive enhancements that are off with reduced motion. See [motion.md](motion.md).
 
 ## Options considered
 
@@ -54,8 +54,8 @@ Only state feedback: colour transitions, the progress bar width and icon rotatio
 |---|---|---|
 | Persistent mobile action bar | Rejected for launch | It would cover the finder controls and the form's submit button; the header action is always visible instead. Revisit with mobile data. |
 | Rewrite the hero headline to state the offer | Adapted | The headline is approved copy; the supporting line and the section directly below carry the concrete offer. |
-| Stock photography in the hero | Deferred | No approved or licensed images. The hero uses a brand panel with the slogan; replace it when photography is approved. |
-| Service cards in a grid | Rejected | Ruled lists carry the same information with less visual noise. |
+| Photography and video in the hero | Adopted (27 December 2026) | The owner supplied three photos and a video. See [visual-direction.md](visual-direction.md). |
+| Service cards | Adopted on the homepage (27 December 2026) | Each service is a card with a hover state beside the category photo. Inner pages keep ruled lists so layouts do not repeat. |
 | Carousel for client types | Rejected | Four items fit a simple grid. |
 
 ## Acceptance criteria

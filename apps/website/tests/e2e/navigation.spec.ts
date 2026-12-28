@@ -14,7 +14,11 @@ test("homepage states the offer and leads to the consultation and the services",
   await expect(page).toHaveURL("/servicios");
 
   await page.goto("/");
-  await hero.getByRole("link", { name: "Solicitar asesoría" }).first().click();
+  await expect(hero.getByRole("link", { name: /Escribir por WhatsApp/ }).first()).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\//,
+  );
+  await hero.getByRole("link", { name: "Solicitar asesoría por formulario" }).click();
   await expect(page).toHaveURL("/contacto");
 });
 
@@ -43,7 +47,11 @@ test("desktop header reaches every main section and the service categories", asy
   await expect(page).toHaveURL("/servicios/asesoria");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Asesoría");
 
-  await nav.getByRole("link", { name: "Solicitar asesoría" }).click();
+  await expect(nav.getByRole("link", { name: /Escribir por WhatsApp/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\//,
+  );
+  await nav.getByRole("link", { name: "Contacto" }).click();
   await expect(page).toHaveURL("/contacto");
 });
 

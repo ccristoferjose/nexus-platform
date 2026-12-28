@@ -10,6 +10,12 @@ export const WHATSAPP_URL_PREFIX = "https://wa.me/";
  * The pre-filled message only names the service (a fixed, public value),
  * never anything the visitor typed.
  */
+/** The number as people read it, e.g. "+502 5351 2138"; `null` when it is not a Guatemalan number. */
+export function formatWhatsAppNumber(): string | null {
+  const match = /^502(\d{4})(\d{4})$/.exec(business.contact.whatsappNumber ?? "");
+  return match ? `+502 ${match[1]} ${match[2]}` : null;
+}
+
 export function buildWhatsAppUrl(serviceName?: string): string | null {
   const number = business.contact.whatsappNumber;
   if (!number) return null;

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { buttonClasses, cn } from "@nexus/ui";
 import type { NavItem } from "@/config/navigation";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 interface SiteNavProps {
   items: NavItem[];
@@ -42,9 +43,7 @@ export function SiteNav({ items, action }: SiteNavProps) {
             </li>
           ))}
           <li className="ml-3">
-            <Link href={action.href} className={buttonClasses()}>
-              {action.label}
-            </Link>
+            <WhatsAppLink placement="header" icon className={buttonClasses()} />
           </li>
         </ul>
       </nav>
@@ -215,10 +214,15 @@ function MobileMenu({ items, action, pathname }: SiteNavProps & { pathname: stri
               </li>
             ))}
           </ul>
+          <WhatsAppLink
+            placement="mobile_menu"
+            icon
+            className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}
+          />
           <Link
             href={action.href}
             onClick={close}
-            className={buttonClasses({ size: "lg", className: "mt-6 w-full" })}
+            className={buttonClasses({ variant: "secondary", size: "lg", className: "mt-3 w-full" })}
           >
             {action.label}
           </Link>

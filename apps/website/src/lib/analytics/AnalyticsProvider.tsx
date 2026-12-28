@@ -13,18 +13,14 @@ import {
   writeConsent,
 } from "./consent";
 import type { AnalyticsEventParams } from "./events";
-import { discardPendingEvents, flushPendingEvents, track } from "./tracking";
+import { discardPendingEvents, flushPendingEvents, gtag, track } from "./tracking";
 
 export function useAnalyticsConsent() {
   return useSyncExternalStore(subscribeToConsent, getConsentSnapshot, getServerConsentSnapshot);
 }
 
-/** Consent Mode commands must be pushed as an `arguments` object. */
-const gtag: (...args: unknown[]) => void = function () {
-  window.dataLayer = window.dataLayer ?? [];
-  // eslint-disable-next-line prefer-rest-params
-  window.dataLayer.push(arguments);
-};
+/** Consent default and GA4 configuration are sent once per page load. */
+let initialised = false;
 
 /**
  * One delegated listener for every WhatsApp link, keyed on the URL prefix
@@ -57,8 +53,8 @@ function useWhatsAppClickTracking(): void {
 }
 
 /**
- * Loads Google Tag Manager only when a container id is configured and the
- * visitor has accepted analytics, and shows the consent banner until the
+ * Loads Google Analytics (directly or through Google Tag Manager) only when
+ * an id is configured and the visitor has accepted analytics, and shows the consent banner until the
  * visitor decides.
  */
 export function AnalyticsProvider() {
@@ -68,12 +64,21 @@ export function AnalyticsProvider() {
   useEffect(() => {
     if (!analyticsConfig.enabled) return;
     if (consent === "granted") {
-      gtag("consent", "default", {
-        analytics_storage: "granted",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
+      if (initialised) {
+        gtag("consent", "update", { analytics_storage: "granted" });
+      } else {
+        initialised = true;
+        gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        if (analyticsConfig.gaId) {
+          gtag("js", new Date());
+          gtag("config", analyticsConfig.gaId);
+        }
+      }
       flushPendingEvents();
     } else if (consent === "denied") {
       discardPendingEvents();
@@ -85,10 +90,17 @@ export function AnalyticsProvider() {
 
   return (
     <>
-      {consent === "granted" ? (
+      {consent === "granted" && analyticsConfig.gtmId ? (
         <Script id="gtm-loader" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${analyticsConfig.gtmId}';document.head.appendChild(s);`}
         </Script>
+      ) : null}
+      {consent === "granted" && analyticsConfig.gaId ? (
+        <Script
+          id="ga4-loader"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsConfig.gaId}`}
+        />
       ) : null}
       {consent === "undecided" ? <ConsentBanner /> : null}
     </>

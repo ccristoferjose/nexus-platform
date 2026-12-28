@@ -84,7 +84,7 @@ export default function PrivacyPage() {
           <section aria-labelledby="analitica">
             <h2 id="analitica">Analítica del sitio</h2>
             <p>
-              Con su aceptación, utilizamos Google Tag Manager y Google Analytics 4 para conocer
+              Con su aceptación, utilizamos Google Analytics 4 para conocer
               de forma agregada cómo se usa el sitio: qué páginas y servicios se consultan y
               cuántas solicitudes se envían. Estas herramientas pueden utilizar cookies.
             </p>

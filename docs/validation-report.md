@@ -2,6 +2,8 @@
 
 Date: 27 December 2026. Environment: macOS, Node.js 24.12, npm 11.6, Next.js 16.5.3, Chromium (Playwright 1.66). Everything below was executed locally against a production build; nothing was deployed.
 
+> Update: the homepage scrollytelling work and its verification are reported in [architecture/motion.md](architecture/motion.md). Test counts below predate it; the suite is now 63 unit and 126 end-to-end tests.
+
 ## Results
 
 | Check | Command | Result |
